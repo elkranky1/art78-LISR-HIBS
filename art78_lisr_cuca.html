@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Artículo 78 LISR — Reducción de Capital y CUCA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0c;
+    --surface: #111115;
+    --surface2: #1a1a22;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #6b5520;
+    --text: #e8e4da;
+    --text-muted: #8a8275;
+    --red: #c0392b;
+    --green-light: #27ae60;
+    --border: rgba(201,168,76,0.15);
+    --border-strong: rgba(201,168,76,0.35);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(201,168,76,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 90%, rgba(201,168,76,0.03) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 16px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    padding: 48px 0 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+
+  .law-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.1s forwards;
+  }
+
+  .header h1 {
+    font-size: clamp(2rem, 8vw, 3.4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 14px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.2s forwards;
+  }
+
+  .header h1 span { color: var(--gold); font-style: italic; }
+
+  .header .subtitle {
+    font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+    color: var(--text-muted);
+    font-weight: 300;
+    font-style: italic;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.3s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Tabs ── */
+  .tabs {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    padding: 10px 16px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+    text-transform: uppercase;
+    -webkit-appearance: none;
+    touch-action: manipulation;
+    min-height: 44px;
+  }
+  .tab:hover  { color: var(--gold-light); }
+  .tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ── Panels ── */
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.3s ease; }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 22px 20px;
+    margin-bottom: 18px;
+  }
+
+  .card-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .card h3 {
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin-bottom: 10px;
+    color: var(--gold-light);
+  }
+
+  .card p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #c8c2b4;
+    font-weight: 300;
+  }
+
+  /* ── Callout boxes ── */
+  .highlight {
+    background: rgba(201,168,76,0.06);
+    border-left: 3px solid var(--gold);
+    padding: 18px 20px;
+    border-radius: 0 4px 4px 0;
+    margin: 18px 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  .warning {
+    background: rgba(192,57,43,0.08);
+    border-left: 3px solid var(--red);
+    padding: 14px 18px;
+    border-radius: 0 4px 4px 0;
+    margin: 14px 0;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: #e8b4af;
+  }
+
+  .success-box {
+    background: rgba(39,174,96,0.07);
+    border-left: 3px solid var(--green-light);
+    padding: 14px 18px;
+    border-radius: 0 4px 4px 0;
+    margin: 14px 0;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: #9ed9b2;
+  }
+
+  /* ── Formula box ── */
+  .formula-box {
+    background: var(--surface2);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    padding: 18px 16px;
+    margin: 20px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .formula-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin: 8px 0;
+    color: var(--text);
+    align-items: baseline;
+  }
+
+  .formula-label {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    flex: 1 1 180px;
+  }
+
+  .formula-result {
+    color: var(--gold-light);
+    font-weight: 500;
+    font-size: 0.88rem;
+    flex: 1 1 140px;
+  }
+
+  .divider-line {
+    border: none;
+    border-top: 1px solid var(--border-strong);
+    margin: 10px 0;
+  }
+
+  /* ── Section heading ── */
+  .section-heading {
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--gold-light);
+    margin: 28px 0 16px;
+    font-style: italic;
+  }
+
+  /* ── Divider ── */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 30px 0;
+  }
+  .section-divider::before,
+  .section-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .section-divider span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ── Accordion ── */
+  .accordion-item {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .accordion-trigger {
+    width: 100%;
+    background: var(--surface);
+    padding: 16px 18px;
+    text-align: left;
+    cursor: pointer;
+    border: none;
+    color: var(--text);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s;
+    -webkit-appearance: none;
+    touch-action: manipulation;
+    min-height: 52px;
+    gap: 12px;
+  }
+
+  .accordion-trigger span:first-child { flex: 1; }
+  .accordion-trigger:hover { background: var(--surface2); }
+  .accordion-trigger.open  { background: var(--surface2); color: var(--gold-light); }
+
+  .accordion-icon {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.1rem;
+    color: var(--gold);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .accordion-trigger.open .accordion-icon { transform: rotate(45deg); }
+
+  .accordion-body {
+    display: none;
+    padding: 16px 18px 20px;
+    background: rgba(26,26,34,0.5);
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: #c8c2b4;
+    border-top: 1px solid var(--border);
+  }
+  .accordion-body.open { display: block; animation: fadeIn 0.2s ease; }
+
+  /* ── Tags ── */
+  .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin: 2px 3px;
+  }
+  .tag-gold  { background: rgba(201,168,76,0.12); color: var(--gold);  border: 1px solid var(--gold-dim); }
+  .tag-red   { background: rgba(192,57,43,0.12);  color: #e8b4af; border: 1px solid rgba(192,57,43,0.3); }
+
+  /* ── Flowchart ── */
+  .flow-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 0;
+  }
+
+  .flow-node {
+    width: 100%;
+    max-width: 480px;
+    padding: 16px 20px;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .flow-node.start {
+    background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(201,168,76,0.08));
+    border: 1.5px solid var(--gold);
+    color: var(--gold-light);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .flow-node.process {
+    background: var(--surface2);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+  }
+
+  /* Diamond decision — no clip-path (breaks Safari iOS) */
+  .flow-node.decision {
+    background: rgba(26,26,34,0.95);
+    border: 2px solid rgba(201,168,76,0.6);
+    color: var(--gold-light);
+    font-size: 0.9rem;
+    font-weight: 500;
+    max-width: 300px;
+    border-radius: 6px;
+    padding: 18px 20px;
+    position: relative;
+  }
+  .flow-node.decision::before {
+    content: '◆';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--gold);
+    font-size: 14px;
+  }
+
+  .flow-node.outcome-yes {
+    background: rgba(39,174,96,0.1);
+    border: 1px solid rgba(39,174,96,0.4);
+    color: #9ed9b2;
+    max-width: 100%;
+  }
+
+  .flow-node.outcome-no {
+    background: rgba(192,57,43,0.1);
+    border: 1px solid rgba(192,57,43,0.4);
+    color: #e8b4af;
+    max-width: 100%;
+  }
+
+  .flow-arrow {
+    width: 2px;
+    height: 28px;
+    background: linear-gradient(to bottom, var(--gold-dim), var(--gold));
+    margin: 0 auto;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .flow-arrow::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 9px solid var(--gold);
+  }
+
+  /* Branch layout: stacked on mobile, side-by-side on wider */
+  .branch-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 560px) {
+    .branch-container {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+    .branch { flex: 1; }
+  }
+
+  .branch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .branch-header {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .branch-header.yes { background: rgba(39,174,96,0.15);  color: var(--green-light); }
+  .branch-header.no  { background: rgba(192,57,43,0.15);  color: var(--red); }
+
+  .branch-labels {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 480px;
+    margin: 6px auto;
+  }
+  .branch-labels span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  /* ── Example grid ── */
+  .example-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 18px 0;
+  }
+  @media (max-width: 400px) { .example-grid { grid-template-columns: 1fr; } }
+
+  .example-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px;
+  }
+  .example-card .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .example-card .value {
+    font-size: clamp(1.1rem, 4vw, 1.5rem);
+    font-weight: 600;
+    color: var(--gold-light);
+    font-family: 'JetBrains Mono', monospace;
+    word-break: break-all;
+  }
+
+  .result-card {
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.03));
+    border: 1.5px solid var(--gold-dim);
+    border-radius: 4px;
+    padding: 20px;
+    margin-top: 18px;
+    text-align: center;
+  }
+  .result-card .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .result-card .value {
+    font-size: clamp(1rem, 4vw, 1.6rem);
+    color: var(--gold-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    word-break: break-word;
+  }
+
+  /* ── Key list ── */
+  .key-list { list-style: none; margin-top: 12px; }
+  .key-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #c8c2b4;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .key-list li:last-child { border-bottom: none; }
+  .key-list li .icon { color: var(--gold); flex-shrink: 0; margin-top: 3px; }
+
+  /* ── Calculator ── */
+  .calc-group { margin-bottom: 16px; }
+  .calc-label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .calc-input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+    min-height: 48px;
+  }
+  .calc-input:focus { border-color: var(--gold); }
+
+  /* iOS select arrow fix */
+  select.calc-input {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+
+  .calc-btn {
+    background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(201,168,76,0.08));
+    border: 1.5px solid var(--gold);
+    color: var(--gold-light);
+    padding: 14px 28px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.25s;
+    width: 100%;
+    margin-top: 10px;
+    min-height: 52px;
+    touch-action: manipulation;
+    -webkit-appearance: none;
+  }
+  .calc-btn:active {
+    background: linear-gradient(135deg, rgba(201,168,76,0.32), rgba(201,168,76,0.15));
+  }
+
+  #calc-result { display: none; margin-top: 20px; }
+
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+    flex-wrap: wrap;
+  }
+  .result-row:last-child { border-bottom: none; }
+  .result-row .r-label {
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    flex: 1 1 140px;
+  }
+  .result-row .r-value {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text);
+    text-align: right;
+    word-break: break-all;
+  }
+  .result-row.total .r-label { color: var(--gold); font-weight: 500; }
+  .result-row.total .r-value { color: var(--gold-light); font-size: 1.1rem; font-weight: 600; }
+
+  /* ── Footer ── */
+  .footer-note {
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-style: italic;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <div class="law-label">Ley del Impuesto sobre la Renta</div>
+    <h1>Artículo <span>78</span> LISR</h1>
+    <div class="subtitle">Reducción de capital, reembolso y tratamiento fiscal de la CUCA</div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" role="tab" onclick="showTab('conceptos')">Conceptos</button>
+    <button class="tab" role="tab" onclick="showTab('flujo')">Diagrama</button>
+    <button class="tab" role="tab" onclick="showTab('ejemplo')">Ejemplo</button>
+    <button class="tab" role="tab" onclick="showTab('calculo')">Calculadora</button>
+    <button class="tab" role="tab" onclick="showTab('riesgos')">Blindaje</button>
+  </div>
+
+  <!-- ═══════════════════════════════════ CONCEPTOS ═══ -->
+  <div id="panel-conceptos" class="panel active">
+    <div class="card">
+      <div class="card-title">¿De qué trata el Art. 78?</div>
+      <p>Cuando una sociedad decide devolver capital a sus accionistas mediante una <strong>reducción de capital</strong>, no todo lo que se entrega corresponde a una devolución pura. El artículo 78 obliga a determinar qué parte representa capital aportado (sin carga fiscal) y qué parte corresponde a utilidades acumuladas (gravada como dividendo).</p>
+    </div>
+
+    <div class="highlight">
+      El elemento central es la <strong>CUCA</strong> — Cuenta de Capital de Aportación. Es el registro actualizado de lo que los socios han aportado históricamente. Solo esa parte puede regresar sin carga fiscal. El monto que exceda la CUCA por acción recibe el tratamiento de <em>dividendo ficto</em>, con las consecuencias fiscales que ello implica.
+    </div>
+
+    <h3 class="section-heading">Elementos clave del artículo</h3>
+
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>🏛️ CUCA — Cuenta de Capital de Aportación</span>
+        <span class="accordion-icon">+</span>
+      </button>
+      <div class="accordion-body">
+        Registro obligatorio de toda persona moral. Recoge las aportaciones de capital —incluyendo prima en suscripción— actualizadas con el factor de inflación (INPC). Solo la porción proporcional que corresponde al reembolso queda libre de gravamen.
+        <div class="formula-box" style="margin-top:14px">
+          <div class="formula-line">
+            <span class="formula-label">CUCA por acción =</span>
+            <span class="formula-result">CUCA total ÷ acciones en circulación</span>
+          </div>
+          <hr class="divider-line">
+          <div class="formula-line">
+            <span class="formula-label">Reembolso libre de ISR =</span>
+            <span class="formula-result">CUCA/acción × acciones reembolsadas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>💸 Dividendo ficto — El excedente gravado</span>
+        <span class="accordion-icon">+</span>
+      </button>
+      <div class="accordion-body">
+        Si el reembolso por acción supera la CUCA por acción, el excedente se considera dividendo. La sociedad debe retener el <strong>10% de ISR</strong> sobre ese excedente (dividendos de personas físicas) y puede generar también una carga adicional corporativa si no proviene de CUFIN.
+        <div class="warning" style="margin-top:12px">
+          ⚠️ Si el monto no proviene de CUFIN, la sociedad paga ISR corporativo del <strong>30%</strong> más la retención del 10% al accionista, generando una doble carga fiscal.
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>📉 Reducción de CUCA post-reembolso</span>
+        <span class="accordion-icon">+</span>
+      </button>
+      <div class="accordion-body">
+        Una vez pagado el reembolso, la CUCA se reduce en el monto equivalente al capital aportado devuelto. Este punto es crítico: el saldo disponible para futuras reducciones disminuye, por lo que la planeación de reembolsos sucesivos debe considerar el agotamiento gradual del saldo.
+        <div class="success-box" style="margin-top:12px">
+          ✓ Si la CUCA por acción es igual o mayor al reembolso por acción, el total corresponde a devolución de capital sin ISR. El mantenimiento riguroso de la CUCA —con actualizaciones y aportaciones documentadas— es la base de cualquier planeación de reembolso.
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>📋 Obligaciones formales de la sociedad</span>
+        <span class="accordion-icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <ul class="key-list">
+          <li><span class="icon">◆</span> Emitir CFDI de dividendos con el monto del dividendo ficto, en su caso.</li>
+          <li><span class="icon">◆</span> Presentar constancia de retención al accionista (art. 76, fracc. XI LISR).</li>
+          <li><span class="icon">◆</span> Enterar la retención del 10% a más tardar el día 17 del mes siguiente.</li>
+          <li><span class="icon">◆</span> Protocolizar la reducción ante notario e inscribir en el RPC.</li>
+          <li><span class="icon">◆</span> Registrar el movimiento en el libro de socios y actualizar el saldo de CUCA.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-divider"><span>fórmula maestra</span></div>
+
+    <div class="formula-box">
+      <div style="color:var(--text-muted); font-size:0.75rem; margin-bottom:14px; letter-spacing:1px; text-transform:uppercase;">Mecánica Art. 78 LISR — Paso a paso</div>
+      <div class="formula-line">
+        <span class="formula-label">① Reembolso por acción</span>
+        <span class="formula-result">= Monto total ÷ acciones reembolsadas</span>
+      </div>
+      <div class="formula-line">
+        <span class="formula-label">② CUCA por acción (actualizada)</span>
+        <span class="formula-result">= CUCA ÷ acciones en circulación</span>
+      </div>
+      <hr class="divider-line">
+      <div class="formula-line">
+        <span class="formula-label" style="color:#9ed9b2">③ Si ① ≤ ② → Devolución de capital</span>
+        <span class="formula-result" style="color:#9ed9b2">Sin ISR ✓</span>
+      </div>
+      <div class="formula-line">
+        <span class="formula-label" style="color:#e8b4af">④ Si ① &gt; ② → Excedente = Dividendo ficto</span>
+        <span class="formula-result" style="color:#e8b4af">ISR 10% (+ 30% sin CUFIN) ✗</span>
+      </div>
+      <hr class="divider-line">
+      <div class="formula-line">
+        <span class="formula-label">⑤ Reducción de CUCA</span>
+        <span class="formula-result">= ② × acciones reembolsadas</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ FLUJO ═══════ -->
+  <div id="panel-flujo" class="panel">
+    <div class="card" style="margin-bottom:24px">
+      <div class="card-title">Diagrama de decisión — Art. 78 LISR</div>
+      <p style="font-size:0.95rem; color:var(--text-muted)">Lógica de análisis aplicable a cualquier reducción de capital. Cada nodo representa un punto de decisión o acción requerida.</p>
+    </div>
+
+    <div class="flow-container">
+
+      <div class="flow-node start">🏢 La sociedad acuerda una reducción de capital</div>
+      <div class="flow-arrow"></div>
+
+      <div class="flow-node process">
+        <span class="tag tag-gold">Paso 1</span><br>
+        Determinar el <strong>reembolso por acción</strong><br>
+        <small style="color:var(--text-muted)">Monto total ÷ acciones reembolsadas</small>
+      </div>
+      <div class="flow-arrow"></div>
+
+      <div class="flow-node process">
+        <span class="tag tag-gold">Paso 2</span><br>
+        Calcular la <strong>CUCA por acción</strong> actualizada<br>
+        <small style="color:var(--text-muted)">CUCA total (INPC) ÷ acciones en circulación</small>
+      </div>
+      <div class="flow-arrow"></div>
+
+      <div class="flow-node decision">
+        ¿Reembolso por acción<br>supera la CUCA por acción?
+      </div>
+
+      <div class="branch-labels">
+        <span style="color:#e8b4af;">SÍ — Hay excedente</span>
+        <span style="color:#9ed9b2;">NO — Solo capital</span>
+      </div>
+
+      <div class="branch-container">
+        <div class="branch">
+          <div class="branch-header no">Excedente = Dividendo ficto</div>
+          <div class="flow-node outcome-no">
+            Art. 78, 2° párrafo LISR<br>
+            Excedente recibe tratamiento de <strong>dividendo</strong>
+          </div>
+          <div class="flow-arrow"></div>
+          <div class="flow-node process" style="font-size:0.88rem; width:100%">
+            <span class="tag tag-red">Decisión</span><br>
+            ¿Proviene de <strong>CUFIN</strong>?<br>
+            <span style="color:#9ed9b2; font-size:0.82rem">Sí → Retención 10% al accionista PF</span><br>
+            <span style="color:#e8b4af; font-size:0.82rem">No → ISR 30% empresa + 10% PF (piramidado)</span>
+          </div>
+        </div>
+
+        <div class="branch">
+          <div class="branch-header yes">Devolución de capital</div>
+          <div class="flow-node outcome-yes">
+            Art. 78, 1er párrafo LISR<br>
+            <strong>Sin ISR</strong> — Reembolso total exento
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow" style="margin-top:14px"></div>
+
+      <div class="flow-node process">
+        <span class="tag tag-gold">Siempre</span><br>
+        Reducir el saldo de <strong>CUCA</strong><br>
+        <small style="color:var(--text-muted)">CUCA nueva = CUCA anterior − (CUCA/acción × acciones reembolsadas)</small>
+      </div>
+      <div class="flow-arrow"></div>
+
+      <div class="flow-node process">
+        <span class="tag tag-gold">Obligaciones</span><br>
+        CFDI dividendos · Retención día 17 · Constancia accionista · Notario + RPC
+      </div>
+      <div class="flow-arrow"></div>
+
+      <div class="flow-node start" style="font-size:0.95rem;">✓ Operación concluida — Actualizar libros sociales y CUCA</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ EJEMPLO ══════ -->
+  <div id="panel-ejemplo" class="panel">
+    <div class="card">
+      <div class="card-title">Caso práctico</div>
+      <h3>Industrias Noreste, S.A. de C.V.</h3>
+      <p>La asamblea acuerda reducir capital reembolsando 1,000,000 de acciones a $45.00 pesos cada una. Determinamos si se genera dividendo ficto.</p>
+    </div>
+
+    <h3 class="section-heading">Datos de la empresa</h3>
+
+    <div class="example-grid">
+      <div class="example-card">
+        <div class="label">CUCA total actualizada</div>
+        <div class="value">$32,000,000</div>
+      </div>
+      <div class="example-card">
+        <div class="label">Acciones en circulación</div>
+        <div class="value">4,000,000</div>
+      </div>
+      <div class="example-card">
+        <div class="label">Acciones a reembolsar</div>
+        <div class="value">1,000,000</div>
+      </div>
+      <div class="example-card">
+        <div class="label">Precio por acción</div>
+        <div class="value">$45.00</div>
+      </div>
+    </div>
+
+    <div class="section-divider"><span>desarrollo</span></div>
+
+    <div class="formula-box">
+      <div style="color:var(--text-muted); font-size:0.75rem; margin-bottom:14px; letter-spacing:1px; text-transform:uppercase;">Cálculo paso a paso</div>
+      <div class="formula-line">
+        <span class="formula-label">① Reembolso por acción</span>
+        <span class="formula-result">$45.00</span>
+      </div>
+      <div class="formula-line">
+        <span class="formula-label">② CUCA por acción</span>
+        <span class="formula-result">$32,000,000 ÷ 4,000,000 = $8.00</span>
+      </div>
+      <hr class="divider-line">
+      <div class="formula-line">
+        <span class="formula-label" style="color:#e8b4af">③ Excedente (dividendo ficto)</span>
+        <span class="formula-result" style="color:#e8b4af">$45.00 − $8.00 = $37.00 / acción</span>
+      </div>
+      <div class="formula-line">
+        <span class="formula-label" style="color:#e8b4af">④ Total dividendo ficto</span>
+        <span class="formula-result" style="color:#e8b4af">$37.00 × 1,000,000 = $37,000,000</span>
+      </div>
+      <hr class="divider-line">
+      <div class="formula-line">
+        <span class="formula-label" style="color:#9ed9b2">⑤ Capital devuelto libre de ISR</span>
+        <span class="formula-result" style="color:#9ed9b2">$8.00 × 1,000,000 = $8,000,000</span>
+      </div>
+    </div>
+
+    <div class="section-divider"><span>impacto fiscal</span></div>
+
+    <div class="card">
+      <div class="card-title">Escenario A — Dividendo proviene de CUFIN</div>
+      <div class="formula-box">
+        <div class="formula-line"><span class="formula-label">Dividendo ficto total</span><span class="formula-result">$37,000,000</span></div>
+        <div class="formula-line"><span class="formula-label">ISR corporativo adicional</span><span class="formula-result" style="color:#9ed9b2">$0.00 (utilidad ya gravada)</span></div>
+        <div class="formula-line"><span class="formula-label">Retención 10% PF</span><span class="formula-result" style="color:#e8b4af">$3,700,000</span></div>
+        <hr class="divider-line">
+        <div class="formula-line">
+          <span class="formula-label" style="color:var(--gold)">Neto recibido por accionista PF</span>
+          <span class="formula-result">$41,300,000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="card-title">Escenario B — Dividendo NO proviene de CUFIN (piramidación)</div>
+      <div class="formula-box">
+        <div class="formula-line"><span class="formula-label">Dividendo ficto</span><span class="formula-result">$37,000,000</span></div>
+        <div class="formula-line"><span class="formula-label">Base piramidada</span><span class="formula-result">$37,000,000 ÷ 0.70 = $52,857,143</span></div>
+        <div class="formula-line"><span class="formula-label" style="color:#e8b4af">ISR 30% corporativo</span><span class="formula-result" style="color:#e8b4af">$15,857,143</span></div>
+        <div class="formula-line"><span class="formula-label" style="color:#e8b4af">Retención 10% PF</span><span class="formula-result" style="color:#e8b4af">$3,700,000</span></div>
+        <hr class="divider-line">
+        <div class="formula-line">
+          <span class="formula-label" style="color:var(--gold)">Carga fiscal total</span>
+          <span class="formula-result" style="color:#e8b4af">$19,557,143 (~53% del dividendo)</span>
+        </div>
+      </div>
+      <div class="warning">⚠️ Esta es la razón por la que mantener la CUFIN actualizada resulta estratégicamente determinante en cualquier planeación de reembolso.</div>
+    </div>
+
+    <div class="result-card">
+      <div class="label">CUCA post-reembolso</div>
+      <div class="value">$32,000,000 − $8,000,000 = $24,000,000</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ CALCULADORA ═ -->
+  <div id="panel-calculo" class="panel">
+    <div class="card">
+      <div class="card-title">Calculadora Art. 78 LISR</div>
+      <p style="font-size:0.95rem; color:var(--text-muted)">Ingrese los datos de la reducción de capital para estimar el impacto fiscal.</p>
+    </div>
+
+    <div style="margin-top:20px;">
+      <div class="calc-group">
+        <label class="calc-label" for="in-cuca">CUCA total actualizada ($)</label>
+        <input class="calc-input" type="number" id="in-cuca" inputmode="decimal" placeholder="32000000">
+      </div>
+      <div class="calc-group">
+        <label class="calc-label" for="in-acciones-total">Acciones totales en circulación</label>
+        <input class="calc-input" type="number" id="in-acciones-total" inputmode="numeric" placeholder="4000000">
+      </div>
+      <div class="calc-group">
+        <label class="calc-label" for="in-acciones-remb">Acciones a reembolsar</label>
+        <input class="calc-input" type="number" id="in-acciones-remb" inputmode="numeric" placeholder="1000000">
+      </div>
+      <div class="calc-group">
+        <label class="calc-label" for="in-precio">Precio de reembolso por acción ($)</label>
+        <input class="calc-input" type="number" id="in-precio" inputmode="decimal" placeholder="45">
+      </div>
+      <div class="calc-group">
+        <label class="calc-label" for="in-cufin">¿El excedente proviene de CUFIN?</label>
+        <select class="calc-input" id="in-cufin">
+          <option value="si">Sí — proviene de CUFIN</option>
+          <option value="no">No — sin CUFIN disponible</option>
+        </select>
+      </div>
+      <button class="calc-btn" onclick="calcular()">Calcular impacto fiscal</button>
+    </div>
+
+    <div id="calc-result">
+      <div class="section-divider"><span>resultado</span></div>
+      <div class="formula-box">
+        <div class="result-row"><span class="r-label">CUCA por acción</span><span class="r-value" id="r-cuca-acc">—</span></div>
+        <div class="result-row"><span class="r-label">Reembolso por acción</span><span class="r-value" id="r-remb-acc">—</span></div>
+        <div class="result-row"><span class="r-label">Capital devuelto (sin ISR)</span><span class="r-value" id="r-capital" style="color:#9ed9b2">—</span></div>
+        <div class="result-row"><span class="r-label">Dividendo ficto total</span><span class="r-value" id="r-dividendo" style="color:#e8b4af">—</span></div>
+        <div class="result-row" id="row-isr-corp" style="display:none"><span class="r-label">ISR corporativo 30% (piramidado)</span><span class="r-value" id="r-isr-corp" style="color:#e8b4af">—</span></div>
+        <div class="result-row"><span class="r-label">Retención ISR 10% (accionista PF)</span><span class="r-value" id="r-retencion" style="color:#e8b4af">—</span></div>
+        <div class="result-row total"><span class="r-label">Carga fiscal total</span><span class="r-value" id="r-total">—</span></div>
+        <div class="result-row"><span class="r-label">CUCA post-reembolso</span><span class="r-value" id="r-cuca-nueva">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ RIESGOS ══════ -->
+  <div id="panel-riesgos" class="panel">
+    <div class="card">
+      <div class="card-title">Riesgos, blindaje y doctrina SAT</div>
+      <p>El artículo 78 es uno de los puntos de revisión prioritarios del SAT en auditorías de reestructuras y distribuciones. A continuación se identifican los principales vectores de riesgo.</p>
+    </div>
+
+    <h3 class="section-heading">Principales señales de riesgo</h3>
+
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>🔴 CUCA no actualizada o mal integrada</span>
+        <span class="accordion-icon">+</span>
+      </button>
+      <div class="accordion-body">
+        La CUCA debe actualizarse con el factor INPC desde la fecha de cada aportación. Si el registro histórico está incompleto o sin soporte documental (actas de asamblea, estados de cuenta, escrituras), el SAT puede desconocer el saldo y recaracterizar la totalidad del reembolso como dividendo ficto.
+        <div class="warning" style="margin-top:10px">Es indispensable mantener un auxiliar de CUCA por aportación individual, no únicamente el saldo global.</div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>🔴 Simulación de reducción para extraer utilidades</span>
+        <span class="accordion-icon">+</span>
+      </button>
+      <div class="accordion-body">
+        Si el SAT detecta que la reducción no responde a una necesidad real del negocio —reestructura, saneamiento, retiro definitivo de socio— sino a extraer utilidades eludiendo el ISR de dividendos, puede recaracterizar la operación mediante las cláusulas antiabuso del artículo 5-A del CFF.
+        <div class="warning" style="margin-top:10px">La <strong>razón de negocios</strong> y la <strong>sustancia económica</strong> deben documentarse antes de ejecutar el movimiento, no con posterioridad.</div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>🟡 Prima en suscripción: ¿integra la CUCA?</span>
+        <span class="accordion-icon">+</span>
+      </button>
+      <div class="accordion-body">
+        La prima en suscripción de acciones sí forma parte de la CUCA (art. 78 LISR en relación con art. 77). Sin embargo, su tratamiento contable y fiscal debe ser consistente desde la fecha de aportación. Las divergencias entre registros contables y fiscales generan contingencias auditables.
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>🟡 Reducciones de capital en grupos empresariales</span>
+        <span class="accordion-icon">+</span>
+      </button>
+      <div class="accordion-body">
+        En reestructuras de holdings, las reducciones de capital en cadena (holding → subsidiaria → holding) pueden generar dividendos fictos en cada eslabón si no se planea correctamente. El artículo 78 aplica en cada nivel de la estructura corporativa.
+        <div class="highlight" style="margin-top:10px">La planeación debe contemplar el flujo fiscal completo de la cadena corporativa, no exclusivamente la entidad que ejecuta el movimiento.</div>
+      </div>
+    </div>
+
+    <div class="section-divider"><span>blindaje documental</span></div>
+
+    <ul class="key-list">
+      <li><span class="icon">◆</span><span><strong>Acta de asamblea extraordinaria</strong> protocolizada ante notario, con justificación explícita de la razón de negocios.</span></li>
+      <li><span class="icon">◆</span><span><strong>Auxiliar histórico de CUCA</strong> con soporte documental por cada aportación (escrituras, traspasos, estados de cuenta).</span></li>
+      <li><span class="icon">◆</span><span><strong>Actualización con factor INPC</strong> por aportación, suscrita por Contador Público Registrado.</span></li>
+      <li><span class="icon">◆</span><span><strong>CUFIN documentada</strong> previamente a la ejecución, cuando se anticipe la generación de dividendo ficto.</span></li>
+      <li><span class="icon">◆</span><span><strong>CFDI y constancia de retención</strong> emitidos dentro del plazo legal, con datos correctos del accionista.</span></li>
+      <li><span class="icon">◆</span><span><strong>Valuación del negocio</strong> cuando el precio de reembolso difiera del valor contable — dictamen de valor razonable o estudio de precios de transferencia.</span></li>
+      <li><span class="icon">◆</span><span><strong>Opinión legal</strong> sobre los efectos civiles y mercantiles de la reducción (LSC: art. 9 y concordantes).</span></li>
+    </ul>
+
+    <div class="highlight" style="margin-top:28px">
+      La narrativa defendible ante el SAT no se construye durante una auditoría — se construye antes de firmar el acta. La documentación con fecha anterior a la contingencia es el primer elemento de defensa.
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Análisis técnico basado en el Artículo 78 LISR vigente y disposiciones correlativas<br>
+    (art. 77 LISR · art. 5-A CFF · art. 76 fracc. XI LISR).<br>
+    Este contenido es de carácter informativo. Para cada caso específico, consulte a su asesor fiscal.<br><br>
+    <span style="color:var(--gold-dim)">CP MDF Iván Ballesteros Sánchez</span>
+  </div>
+
+</div>
+
+<script>
+  // ── Tab navigation ──
+  function showTab(name) {
+    document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+    document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+    var tabBtn = document.querySelector('[onclick="showTab(\'' + name + '\')"]');
+    if (tabBtn) tabBtn.classList.add('active');
+    var panel = document.getElementById('panel-' + name);
+    if (panel) {
+      panel.classList.add('active');
+      // Scroll tabs to keep active visible on mobile
+      if (tabBtn) {
+        tabBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    }
+  }
+
+  // ── Accordion ──
+  function toggleAccordion(trigger) {
+    var body = trigger.nextElementSibling;
+    var isOpen = trigger.classList.contains('open');
+    document.querySelectorAll('.accordion-trigger.open').forEach(function(t) {
+      t.classList.remove('open');
+      if (t.nextElementSibling) t.nextElementSibling.classList.remove('open');
+    });
+    if (!isOpen) {
+      trigger.classList.add('open');
+      if (body) body.classList.add('open');
+    }
+  }
+
+  // ── Number formatter ──
+  function fmt(n) {
+    return '$' + n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  // ── Calculator — triggered by button ──
+  function calcular() {
+    var cuca      = parseFloat(document.getElementById('in-cuca').value)          || 0;
+    var accTotal  = parseFloat(document.getElementById('in-acciones-total').value) || 0;
+    var accRemb   = parseFloat(document.getElementById('in-acciones-remb').value)  || 0;
+    var precio    = parseFloat(document.getElementById('in-precio').value)         || 0;
+    var cufin     = document.getElementById('in-cufin').value;
+
+    if (!cuca || !accTotal || !accRemb || !precio) {
+      alert('Por favor complete todos los campos antes de calcular.');
+      return;
+    }
+
+    var cucaAcc       = cuca / accTotal;
+    var excedente     = Math.max(0, precio - cucaAcc);
+    var capitalDev    = Math.min(precio, cucaAcc) * accRemb;
+    var dividendo     = excedente * accRemb;
+    var retencion     = dividendo * 0.10;
+    var isrCorp       = 0;
+
+    if (cufin === 'no' && dividendo > 0) {
+      isrCorp = (dividendo / 0.70) * 0.30;
+    }
+
+    var cargaTotal  = retencion + isrCorp;
+    var cucaNueva   = Math.max(0, cuca - (cucaAcc * accRemb));
+
+    document.getElementById('r-cuca-acc').textContent  = fmt(cucaAcc) + ' / acción';
+    document.getElementById('r-remb-acc').textContent  = fmt(precio)  + ' / acción';
+    document.getElementById('r-capital').textContent   = fmt(capitalDev);
+    document.getElementById('r-dividendo').textContent = dividendo > 0
+      ? fmt(dividendo)
+      : '$0.00 — Sin dividendo ficto ✓';
+    document.getElementById('r-retencion').textContent = fmt(retencion);
+    document.getElementById('r-total').textContent     = fmt(cargaTotal);
+    document.getElementById('r-cuca-nueva').textContent = fmt(cucaNueva);
+
+    var rowCorp = document.getElementById('row-isr-corp');
+    if (cufin === 'no' && dividendo > 0) {
+      rowCorp.style.display = 'flex';
+      document.getElementById('r-isr-corp').textContent = fmt(isrCorp);
+    } else {
+      rowCorp.style.display = 'none';
+    }
+
+    document.getElementById('calc-result').style.display = 'block';
+    document.getElementById('calc-result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+</script>
+</body>
+</html>
